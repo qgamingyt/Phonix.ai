@@ -1,0 +1,27 @@
+PHONIX.AI — API DEPLOYMENT PACK
+
+This pack prepares the repository for a Render Docker web service.
+It does NOT deploy the service automatically and does NOT include trained model weights.
+
+FILES
+- render.yaml: Render Blueprint for a web service, CORS origin, checkpoint path, and generated API key.
+- Dockerfile: listens on Render's PORT environment variable and includes the checkpoints directory in the image.
+- checkpoints/.gitkeep: keeps the checkpoints folder present in Git until a trained checkpoint is added.
+
+REPOSITORY INSTALL
+1. In qgamingyt/Phonix.ai on branch main, add/replace these files at the repository root, preserving checkpoints/.gitkeep.
+2. Do not upload .env files, API keys, or private training data.
+3. In the Render Dashboard, create a Blueprint from the GitHub repository and apply render.yaml.
+4. After the service deploys, copy its public HTTPS URL from Render.
+5. In Phoenix site > Settings > Connection, enter that URL as the API base URL.
+6. Copy the generated PHOENIX_API_KEY from the Render service's Environment page into the site's API key field. Do not publish this value.
+
+IMPORTANT MODEL REQUIREMENT
+The repository currently has no checkpoints/phoenix-small.pt. The API can start, and /health will respond, but /chat will return HTTP 503 until a compatible trained checkpoint is present at that path.
+
+To enable chat, create/train the checkpoint using the project's training code, put the resulting file at:
+checkpoints/phoenix-small.pt
+Then commit that model file (only if you intend its weights to be public) and let Render rebuild the Docker image. Do not commit the training dataset if it is private or restricted.
+
+FREE PLAN LIMITATIONS
+Render's free web services sleep after 15 minutes without traffic and their filesystem is ephemeral; they also do not include persistent disks. This configuration is suitable for a trial deployment, not reliable production hosting. The Docker image includes the checkpoint during build, so the model file must exist in the repository before a rebuild.

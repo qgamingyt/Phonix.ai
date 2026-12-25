@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: phonix-ai-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PHOENIX_ALLOWED_ORIGINS
+        value: https://qgamingyt.github.io
+      - key: PHOENIX_CHECKPOINT
+        value: /app/checkpoints/phoenix-small.pt
+      - key: PHOENIX_API_KEY
+        generateValue: true
