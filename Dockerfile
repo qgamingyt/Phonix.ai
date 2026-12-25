@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PHOENIX_CHECKPOINT=/app/checkpoints/phoenix-small.pt
+
+WORKDIR /app
+COPY requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY phoenix ./phoenix
+RUN mkdir -p /app/checkpoints
+
+EXPOSE 8000
+CMD ["uvicorn", "phoenix.api:app", "--host", "0.0.0.0", "--port", "8000"]

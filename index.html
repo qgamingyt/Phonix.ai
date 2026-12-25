@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e17">
+  <meta name="description" content="Phoenix AI — دستیار هوشمند مستقل فارسی">
+  <title>Phoenix AI | دستیار هوشمند</title>
+  <link rel="icon" href="phoenix-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="نوار کناری">
+      <div class="sidebar-top">
+        <a class="brand" href="./" aria-label="Phoenix AI صفحه اصلی">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img"><path d="M32 4c4 11 1 17-5 23 8-2 14-8 15-16 9 10 12 20 7 31-4 9-12 15-23 16 5-5 7-10 6-15-5 6-12 8-19 5C3 42 8 27 21 18c-1 7 1 11 5 13C28 23 31 16 32 4Z" fill="currentColor"/><path d="M32 34c5 7 5 14 0 21-5-3-7-8-6-13 2-3 4-6 6-8Z" fill="#ffb45c"/></svg>
+          </span>
+          <span class="brand-copy"><strong>PHOENIX</strong><small>ARTIFICIAL INTELLIGENCE</small></span>
+        </a>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="بستن منو" title="بستن منو">×</button>
+      </div>
+
+      <button class="new-chat-button" id="newChat">
+        <span class="plus">＋</span><span>گفت‌وگوی جدید</span><kbd>Ctrl K</kbd>
+      </button>
+
+      <div class="sidebar-label">گفت‌وگوهای اخیر</div>
+      <div class="chat-list" id="chatList" aria-live="polite"></div>
+
+      <div class="sidebar-bottom">
+        <div class="engine-card">
+          <span class="engine-orb"><span></span></span>
+          <div class="engine-copy">
+            <strong>موتور Phoenix</strong>
+            <small id="sidebarEngineText">در انتظار اتصال</small>
+          </div>
+          <span class="status-dot offline" id="sidebarDot"></span>
+        </div>
+        <button class="sidebar-link" id="openSettings">
+          <span class="settings-glyph">⚙</span> تنظیمات اتصال
+        </button>
+        <div class="sidebar-foot">PHOENIX FOUNDATION <span>v0.2</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-button menu-button" id="openSidebar" aria-label="باز کردن منو">☰</button>
+          <div class="mobile-brand"><span class="mini-mark">✦</span> Phoenix <span class="ai-label">AI</span></div>
+          <div class="page-title" id="pageTitle">دستیار هوشمند Phoenix</div>
+        </div>
+        <div class="topbar-end">
+          <div class="connection-pill" id="connectionPill">
+            <span class="status-dot offline" id="headerDot"></span>
+            <span id="connectionText">موتور متصل نیست</span>
+          </div>
+          <button class="icon-button" id="topSettings" aria-label="تنظیمات" title="تنظیمات">⚙</button>
+        </div>
+      </header>
+
+      <section class="conversation" id="conversation" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="hero-emblem">
+            <div class="hero-ring ring-one"></div>
+            <div class="hero-ring ring-two"></div>
+            <div class="hero-phoenix">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M51 7c7 18 2 28-8 39 15-3 25-14 27-27 14 16 18 33 8 49-7 12-20 21-37 23 8-8 11-16 9-24-8 9-19 13-30 7C2 63 10 39 31 24c-2 11 2 18 8 21C44 34 49 22 51 7Z" fill="url(#flame)"/>
+                <path d="M52 50c8 11 8 23 0 35-8-5-11-13-9-21 3-5 6-10 9-14Z" fill="#ffe1a4"/>
+                <defs><linearGradient id="flame" x1="15" y1="10" x2="84" y2="91" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe2a1"/><stop offset=".45" stop-color="#ff9a4c"/><stop offset="1" stop-color="#9856e8"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <div class="eyebrow"><span></span> نسل تازه‌ای از هوش مستقل</div>
+          <h1>سلام، من <span>Phoenix</span> هستم.</h1>
+          <p class="welcome-subtitle">یک پروژهٔ هوش مصنوعی مستقل با تمرکز بر زبان فارسی.<br>از کجا شروع کنیم؟</p>
+
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="معماری یک مدل زبانی کوچک را برایم توضیح بده.">
+              <span class="suggestion-icon violet">⌘</span><span><strong>معماری هوش مصنوعی</strong><small>با ساختار مدل آشنا شو</small></span><b>↙</b>
+            </button>
+            <button class="suggestion-card" data-prompt="برای یادگیری زبان فارسی از چه داده‌هایی استفاده کنیم؟">
+              <span class="suggestion-icon amber">文</span><span><strong>یادگیری زبان فارسی</strong><small>داده و آموزش مدل</small></span><b>↙</b>
+            </button>
+            <button class="suggestion-card" data-prompt="یک برنامه مرحله‌به‌مرحله برای توسعه Phoenix بنویس.">
+              <span class="suggestion-icon blue">⌁</span><span><strong>برنامه توسعه</strong><small>قدم بعدی پروژه چیست؟</small></span><b>↙</b>
+            </button>
+            <button class="suggestion-card" data-prompt="چطور می‌توانم API پروژه Phoenix را آزمایش کنم؟">
+              <span class="suggestion-icon green">⟡</span><span><strong>آزمایش API</strong><small>اتصال موتور پاسخ‌گویی</small></span><b>↙</b>
+            </button>
+          </div>
+          <div class="offline-notice" id="welcomeNotice">
+            <span class="notice-symbol">ⓘ</span>
+            <span>برای دریافت پاسخ، ابتدا موتور Phoenix را از بخش تنظیمات به API آموزش‌دیده متصل کن.</span>
+            <button id="noticeSettings">تنظیم اتصال</button>
+          </div>
+        </div>
+        <div class="message-list" id="messageList"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="پیامت را برای Phoenix بنویس..." aria-label="متن پیام"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-hints"><span class="sparkle">✧</span> Phoenix Foundation <span class="hint-divider">·</span> فارسی</div>
+            <div class="composer-actions">
+              <span class="enter-hint">Enter برای ارسال</span>
+              <button class="send-button" id="sendButton" type="submit" aria-label="ارسال پیام" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </div>
+        </form>
+        <div class="disclaimer">Phoenix یک پروژهٔ در حال توسعه است؛ کیفیت پاسخ‌ها به نسخهٔ مدل و داده‌های آموزشی بستگی دارد.</div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <div><span class="modal-kicker">PHOENIX CONFIGURATION</span><h2 id="settingsTitle">تنظیمات اتصال</h2></div>
+        <button class="icon-button" id="closeSettings" aria-label="بستن">×</button>
+      </div>
+      <p class="modal-description">آدرس سرویسی را وارد کن که API پروژه Phoenix روی آن اجرا شده است. این سایت به‌تنهایی مدل را اجرا نمی‌کند.</p>
+      <label class="field-label" for="apiUrl">آدرس API</label>
+      <input class="settings-input" id="apiUrl" type="url" inputmode="url" placeholder="https://your-phoenix-api.example.com">
+      <div class="field-help">آدرس پایه را وارد کن؛ مسیرهای <code>/health</code> و <code>/chat</code> خودکار اضافه می‌شوند.</div>
+      <label class="field-label" for="apiKey">کلید دسترسی API <span class="optional">اختیاری</span></label>
+      <input class="settings-input" id="apiKey" type="password" autocomplete="off" placeholder="Bearer token">
+      <div class="field-help">کلید فقط تا پایان نشست مرورگر نگهداری می‌شود و در مخزن GitHub قرار نمی‌گیرد.</div>
+      <div class="connection-result" id="settingsResult"><span class="status-dot offline"></span><span>هنوز اتصالی تنظیم نشده است.</span></div>
+      <div class="modal-actions">
+        <button class="secondary-button" id="testConnection" type="button">آزمایش اتصال</button>
+        <button class="primary-button" id="saveSettings" type="button">ذخیره تنظیمات</button>
+      </div>
+      <div class="modal-footnote">برای سرویس ابری، HTTPS و محدودسازی دسترسی API را فعال نگه دار.</div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

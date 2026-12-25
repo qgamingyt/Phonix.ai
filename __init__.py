@@ -1,1 +1,1 @@
-"""Phoenix AI foundation package."""
+"""Phoenix AI model package."""

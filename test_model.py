@@ -4,8 +4,8 @@ from phoenix.model import PhoenixModel
 from phoenix.tokenizer import ByteTokenizer
 
 def test_byte_tokenizer_round_trip():
-    tokenizer = ByteTokenizer()
     text = "سلام Phoenix"
+    tokenizer = ByteTokenizer()
     assert tokenizer.decode(tokenizer.encode(text)) == text
 
 def test_model_forward_shape_and_loss():

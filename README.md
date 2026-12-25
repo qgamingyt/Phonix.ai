@@ -1,134 +1,85 @@
-# Phoenix Artificial Intelligence — Foundation v0.1
+# Phoenix Artificial Intelligence — v0.2.1
 
-A from-scratch, Persian-first small decoder-only Transformer foundation.
-This release contains model code, a UTF-8 byte tokenizer, a training pipeline,
-a FastAPI inference service, and a tiny smoke test.
+رابط گفت‌وگوی فارسی Phoenix به‌همراه نمونهٔ اولیهٔ موتور زبانی و API.
 
-## Important scope
+> **وضعیت فعلی:** رابط وب قابل انتشار است؛ اما Phoenix هنوز یک دستیار آمادهٔ استفاده نیست. برای پاسخ‌گویی واقعی باید مدل با دادهٔ مناسب آموزش داده شود، فایل checkpoint تولید شود و API روی یک سرور جداگانه اجرا شود. GitHub Pages فقط فایل‌های ایستا را میزبانی می‌کند.
 
-This is an engineering foundation, not a trained assistant. The model starts
-with random weights and will not produce useful Persian answers until trained
-on a properly licensed, cleaned Persian corpus. It does not call OpenAI,
-Gemini, or another hosted language-model API.
+## وب‌سایت GitHub Pages
 
-## Requirements
+مخزن را در GitHub باز کن و در **Settings → Pages**، گزینهٔ **GitHub Actions** را به‌عنوان Source انتخاب کن. گردش‌کار موجود در `.github/workflows/pages.yml` بعد از هر push به `main` سایت را منتشر می‌کند.
 
-- Python 3.10+
-- PyTorch 2.x (use the official PyTorch selector for the correct CUDA build)
-- A cloud GPU for practical training; CPU is suitable only for smoke tests.
-- Several GB of disk for datasets/checkpoints. GPU memory needs depend on
-  batch size and sequence length.
+نشانی پروژه: <https://qgamingyt.github.io/Phonix.ai/>
 
-## Setup
+## اجرای محلی رابط
+
+برای آزمایش سریع رابط ایستا، از ریشهٔ مخزن اجرا کن:
+
+```bash
+python -m http.server 8000
+```
+
+سپس `http://localhost:8000` را باز کن. برای دریافت پاسخ، علاوه بر رابط باید API و checkpoint معتبر داشته باشی.
+
+## راه‌اندازی API
+
+نیازمندی‌ها: Python 3.11+ و محیطی که PyTorch را اجرا کند.
 
 ```bash
 python -m venv .venv
-# Linux/macOS:
-source .venv/bin/activate
-# Windows PowerShell:
-# .venv\Scripts\Activate.ps1
-
+source .venv/bin/activate  # در Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
+cp .env.example .env
 ```
 
-For a CUDA cloud machine, install the PyTorch build matching its CUDA driver
-from https://pytorch.org/get-started/locally/ before installing the remaining
-requirements if needed.
+متغیرهای محیطی را در محیط اجرا تنظیم کن؛ فایل `.env` را هرگز به GitHub نفرست:
 
-## Data format
+- `PHOENIX_CHECKPOINT=checkpoints/phoenix-small.pt`
+- `PHOENIX_API_KEY` یک کلید تصادفی و محرمانه؛ برای endpoint چت اجباری است.
+- `PHOENIX_ALLOWED_ORIGINS=https://qgamingyt.github.io,http://localhost:8000`
 
-Put UTF-8 plain text files in `data/`. The starter trainer concatenates all
-`.txt` files and trains next-byte prediction. Start with a small, legally
-usable corpus for pipeline validation. For assistant-style behavior, later
-prepare curated instruction/response conversations and add supervised
-fine-tuning rather than relying only on raw text.
-
-Do not collect private messages, credentials, or personal data without
-permission. Keep source, license, language, and preprocessing records for
-every dataset.
-
-## Train
-
-```bash
-python -m phoenix.train --data data/train.txt --steps 2000
-```
-
-Optional flags:
-```bash
-python -m phoenix.train --data data/train.txt --steps 2000 \
-  --batch-size 16 --seq-len 256 --learning-rate 3e-4
-```
-
-Checkpoints are written to `checkpoints/phoenix-small.pt`.
-
-The default model is intentionally small:
-- byte vocabulary: 256 UTF-8 byte values + 3 special tokens
-- 4 Transformer blocks
-- 4 attention heads
-- 256-dimensional embeddings
-- context length: 256 bytes
-
-This is a prototype configuration, not a claim of competitive language-model
-quality. Persian UTF-8 byte sequences use multiple tokens per character; a
-subword tokenizer should be considered after the first end-to-end training run.
-
-## Run the API
+سپس API را اجرا کن:
 
 ```bash
 uvicorn phoenix.api:app --host 0.0.0.0 --port 8000
 ```
 
-Set `PHOENIX_CHECKPOINT=checkpoints/phoenix-small.pt` to load trained weights.
-Set `PHOENIX_API_KEY` to require bearer-token authentication. Do not expose an
-unauthenticated development server to the public internet.
+آدرس پایهٔ API را در **تنظیمات اتصال** رابط وارد کن. مسیرهای `/health` و `/chat` به‌صورت خودکار اضافه می‌شوند.
 
-Health:
+## آموزش نمونهٔ اولیه
+
+یک فایل متنی UTF-8 آماده کن و فقط از داده‌هایی استفاده کن که حق استفاده از آن‌ها را داری. نمونه:
+
 ```bash
-curl http://localhost:8000/health
+python -m phoenix.train --data data/train.txt --steps 2000
 ```
 
-Chat:
+این دستور checkpoint نمونه را در `checkpoints/phoenix-small.pt` می‌سازد. این معماری و tokenizer فقط یک نمونهٔ آزمایشی کوچک هستند؛ آموزش کوتاه یا دادهٔ کم، کیفیت یک دستیار مکالمه‌ای قابل اتکا ایجاد نمی‌کند. قبل از استفادهٔ عمومی باید کیفیت، ایمنی، سرعت و مقاومت مدل جداگانه ارزیابی شود.
+
+## Docker
+
 ```bash
-curl -X POST http://localhost:8000/chat \
-  -H 'Content-Type: application/json' \
-  -d '{"message":"سلام، خودت را معرفی کن.","max_new_tokens":80}'
+docker build -t phoenix-api .
+docker run --rm -p 8000:8000 \\
+  -e PHOENIX_API_KEY='یک-کلید-قوی-و-محرمانه' \\
+  -e PHOENIX_ALLOWED_ORIGINS='https://qgamingyt.github.io' \\
+  -v "$(pwd)/checkpoints:/app/checkpoints:ro" \\
+  phoenix-api
 ```
 
-If `PHOENIX_API_KEY` is configured, add:
-`-H 'Authorization: Bearer YOUR_KEY'`
+## API
 
-## Project layout
+- `GET /health` وضعیت API و بارگذاری مدل را گزارش می‌کند.
+- `POST /chat` بدنهٔ JSON مانند `{"message":"سلام","max_new_tokens":120}` می‌پذیرد و به `Authorization: Bearer ...` نیاز دارد.
 
-```text
-phoenix/
-  __init__.py
-  config.py
-  tokenizer.py
-  model.py
-  train.py
-  api.py
-tests/
-  test_model.py
-data/
-  .gitkeep
-checkpoints/
-  .gitkeep
-```
+کلید API در رابط فقط در `sessionStorage` نشست مرورگر نگهداری می‌شود و در مخزن قرار نمی‌گیرد. برای استفادهٔ واقعی چندکاربره، به‌جای قرار دادن یک کلید مشترک در مرورگر کاربران، یک backend proxy با احراز هویت کاربر، محدودسازی نرخ درخواست و ثبت رویدادهای امن راه‌اندازی کن.
 
-## Roadmap
+## چک‌لیست پیش از عرضهٔ عمومی
 
-1. Validate training/inference on a tiny corpus.
-2. Build a Persian subword tokenizer and data-quality pipeline.
-3. Assemble a licensed Persian dataset with documented provenance.
-4. Scale training, track validation loss, and save reproducible checkpoints.
-5. Add supervised instruction tuning, evaluation, and safety testing.
-6. Add retrieval-based knowledge, user memory with consent, and a polished UI.
+- [ ] در Settings → Pages، منبع GitHub Actions را انتخاب کن.
+- [ ] برای API یک سرور HTTPS راه‌اندازی کن.
+- [ ] یک checkpoint آموزش‌دیده و ارزیابی‌شده تهیه کن.
+- [ ] `PHOENIX_API_KEY` و CORS را در محیط سرور تنظیم کن.
+- [ ] محدودسازی نرخ، پایش مصرف و سیاست نگهداری داده را در لایهٔ میزبانی API فعال کن.
+- [ ] endpoint چت را پیش از در دسترس عموم قرار گرفتن آزمایش کن.
 
-## Security and operations
-
-- Keep API keys and cloud credentials in environment variables or a secret manager.
-- Never commit datasets containing personal information or secrets.
-- Add rate limits, request-size limits, monitoring, backups, and access controls
-  before production deployment.
-- A model trained on raw text may reproduce biases or unsafe content; evaluate
-  and apply safeguards before making it available to users.
+**هیچ checkpoint، کلید API، فایل `.env` یا دادهٔ آموزشی خصوصی نباید در مخزن عمومی commit شود.**
