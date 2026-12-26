@@ -160,7 +160,7 @@
       if (state.token) headers.Authorization = `Bearer ${state.token}`;
       const response = await fetch(`${state.apiBase}/chat`, {
         method: "POST", headers,
-        body: JSON.stringify({ message: text, max_new_tokens: 120 }),
+        body: JSON.stringify({ message: text, max_new_tokens: 768 }),
         signal: AbortSignal.timeout(90000)
       });
       const data = await response.json().catch(() => ({}));
